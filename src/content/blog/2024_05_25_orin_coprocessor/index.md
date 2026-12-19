@@ -6,6 +6,7 @@ tags: ["software", "rust", "ros2"]
 summary: "Moved from a defunct website."
 ---
 
+> [!NOTE]
 > Originally published in the now-defunct FRC Team #4014 (Pixelators) website.
 >
 > Since that website is now down, I've moved the post here.
