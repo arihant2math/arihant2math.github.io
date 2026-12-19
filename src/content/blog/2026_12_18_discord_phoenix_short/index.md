@@ -121,7 +121,9 @@ The wire format of a assignment list is:
 [experiment_id, variant, flags, revision, tracked_variant?, config?]
 ```
 
-The enabling variant is `1`..
+The enabling variant is `1`.
+
+![Discord Phoenix](./it_works.png)
 
 ## Limitations
 
