@@ -10,29 +10,41 @@ This will probably be obsolete before I write a proper post, but Project Phoenix
 For us poors who don't pay, it's still on the device -- we only need to enable it.
 
 > [!WARNING]
-> Yes this probably violates the TOS.
+> Yes, this probably violates the TOS.
 
-On Macs it is located in `$HOME/Library/Application Support/discord/phoenix-2.0.101989/Discord.app`.
+On Macs it is located in `$HOME/Library/Application Support/discord/phoenix-*/Discord.app`.
+On Windows, I suspect it's in `%APPDATA%\discord\`..
 
 ## Enabling Phoenix
 
-Launching phoenix instantly redirects you to the legacy app. 
+Launching Phoenix instantly redirects you to the legacy app. 
 
-On macs you can bypass this by creating `~/Library/Application Support/discord/launcher_settings.toml` (I'm sure windows and linux have the same relative path) with the following contents:
+On Macs you can bypass this by creating `~/Library/Application Support/discord/launcher_settings.toml` (I'm guessing Windows and Linux have the same relative path) with the following contents:
 
 ```toml
 distribution = "phoenix"
 ```
 
-This points the launcher at phoenix rather than the regular client.
+This points the launcher at Phoenix rather than the regular client.
 
 ## Disabling experiment check
 
-Now phoenix will open but kick you out unless you have an account that it has been rolled out to.
+Now Phoenix will open but kick you out unless your account has access.
+
+If you're reading this post, it's a fair assumption that you very much do not have access.
 
 ![Discord denying you access](./access_denied.png)
 
 To fix this, you can use a network interceptor of your choice; I went with Proxyman.
+
+On Macs:
+```sh
+brew install --cask proxyman
+```
+
+You will want to install and trust the root CA and turn on SSL proxying for `gateway.discord.gg`. This is required for the script to see any traffic.
+
+Go to `Tools -> Scripting` with the URL rule in the comments and select the options as specified in the comments.
 
 ```js
 // Made for: Proxyman
@@ -97,6 +109,21 @@ function onWebsocket(context, url, request, response, message) {
 Gist: https://gist.github.com/arihant2math/ee62893acd2ccc7b7cadee377b165e48
 
 What this does:
-- Disable compression so we can mess with the messages
+- Disable zstd compression so we can mess with the messages
 - Look for the "READY" event
 - Push the assignment for Phoenix into the server event
+
+
+The experiment ID was obtained by searching the binary with astra. If it changes in the future, it should be relatively easy to track down.
+
+The wire format of a assignment list is:
+```
+[experiment_id, variant, flags, revision, tracked_variant?, config?]
+```
+
+The enabling variant is `1`..
+
+## Limitations
+
+- Proxyman will have to remain running every time your client connects.
+- I only tested this on macOS.
